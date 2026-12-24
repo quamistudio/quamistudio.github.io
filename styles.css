@@ -222,7 +222,7 @@ body.is-ready .hero-foot { animation-delay: 1.6s; }
   clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   background: var(--c); overflow: hidden; text-align: left;
   translate: 0 calc(var(--sy, 0px) * -1);
-  transition: flex-grow .5s var(--ease);
+  transition: flex-grow 1s var(--ease);
   opacity: 0;
 }
 body.is-ready .panel { animation: panelIn 1s cubic-bezier(.15, .9, .25, 1) both; animation-delay: calc(.55s + var(--i) * 110ms); }
@@ -234,7 +234,7 @@ body.is-ready .panel { animation: panelIn 1s cubic-bezier(.15, .9, .25, 1) both;
 .panel:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); margin-left: 0; }
 .panel:last-child { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); margin-right: 0; }
 .panel:hover, .panel:focus-visible { flex-grow: 2; outline: none; }
-.panel-img { position: absolute; inset: -4%; background-size: cover; background-position: center; filter: saturate(1.1) contrast(1.05); transition: transform .7s var(--ease), filter .4s; }
+.panel-img { position: absolute; inset: -4%; background-size: cover; background-position: center; filter: saturate(1.1) contrast(1.05); transition: transform 1.6s var(--ease), filter .8s; }
 .lineup:hover .panel:not(:hover) .panel-img { filter: saturate(.4) brightness(.6); }
 .panel:hover .panel-img { transform: scale(1.1); }
 .panel::before {
@@ -538,10 +538,34 @@ html[lang="vi"] .scribble, html[lang="vi"] .hl-tag, html[lang="vi"] .m-hero-text
   width: min(92%, calc(var(--lw, 330) * min(1px, .078vw))); height: auto; max-height: 52%; object-fit: contain;
   translate: -50% -50%; scale: .6; rotate: -8deg; opacity: 0;
   filter: drop-shadow(0 10px 18px rgba(0,0,0,.6));
-  transition: opacity .3s ease, scale .5s var(--pop), rotate .5s var(--pop);
+  transition: opacity .3s ease, scale .35s ease, rotate .35s ease;
   pointer-events: none;
 }
-.panel:hover .panel-logo, .panel:focus-visible .panel-logo { opacity: 1; scale: 1; rotate: 0deg; }
+.panel:hover .panel-logo, .panel:focus-visible .panel-logo {
+  opacity: 1; scale: 1; rotate: 0deg;
+  animation: logoPop .95s .18s both, logoFloat 3.2s 1.2s ease-in-out infinite;
+}
+/* Logo bật ra: to quá cỡ, nảy lại rồi đứng yên, sau đó bồng bềnh nhẹ */
+@keyframes logoPop {
+  0%   { opacity: 0; scale: .15; rotate: -22deg; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  45%  { opacity: 1; scale: 1.2; rotate: 5deg; animation-timing-function: ease-in-out; }
+  68%  { scale: .92; rotate: -2.5deg; animation-timing-function: ease-in-out; }
+  85%  { scale: 1.04; rotate: 1deg; animation-timing-function: ease-in-out; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+/* Máy tắt hiệu ứng chuyển động: vẫn phóng ảnh từ từ và logo hiện ra nhẹ, không xoay, không bồng bềnh */
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: flex-grow 1s var(--ease) !important; }
+  .panel-img { transition: transform 1.6s var(--ease), filter .8s !important; }
+  .panel-logo { rotate: 0deg; transition: opacity .3s ease !important; }
+  .panel:hover .panel-logo, .panel:focus-visible .panel-logo { animation: logoPopSoft .8s .15s both !important; }
+}
+@keyframes logoPopSoft {
+  0%   { opacity: 0; scale: .5; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  60%  { opacity: 1; scale: 1.08; animation-timing-function: ease-in-out; }
+  100% { opacity: 1; scale: 1; }
+}
 .panel:hover .panel-img { filter: brightness(.7); }
 
 .m-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -746,3 +770,41 @@ body:has(dialog[open]) .to-top { opacity: 0; pointer-events: none; }
 .foot-links a { color: inherit; }
 @media (max-width: 480px) { .nav .nav-cta { display: none; } }
 @media (min-width: 700px) { .foot { padding-right: 110px; } }
+
+/* Kính Meta Quest 3 in mờ trên nền giấy của mục Astra Library (đổi opacity để đậm / nhạt hơn) */
+.spotlight::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: -3%; top: 3%; width: 60%; aspect-ratio: 960 / 600;
+  background: url("assets/astra/quest3-bg.webp") center / contain no-repeat;
+  opacity: .26; mix-blend-mode: multiply; rotate: -5deg;
+}
+.spotlight > * { position: relative; z-index: 1; }
+@media (max-width: 960px) { .spotlight::before { width: 115%; left: -8%; top: 2%; } }
+
+/* Banner trong Highlights: mọi game cùng một cỡ 2048 x 1000, hiện nguyên không cắt */
+.hl-main img { aspect-ratio: 2048 / 1000; transform: none; }
+.hl-main:hover img { transform: scale(1.03); }
+.hl-num { top: -.95em; }
+@media (min-width: 961px) {
+  .hl { grid-template-columns: 1.4fr 1fr; }
+  .hl:nth-child(even) { grid-template-columns: 1fr 1.4fr; }
+}
+#hlList { padding-top: clamp(24px, 4vw, 56px); }
+
+/* Nhãn "Đã ra mắt" trên banner Highlights */
+.rel-burst {
+  position: absolute; z-index: 4; left: -34px; bottom: -34px; width: 158px; height: 158px; pointer-events: none;
+  display: grid; place-content: center; text-align: center; transform: rotate(-9deg);
+  font-family: var(--display); font-size: 2.3rem; line-height: 1; color: var(--ink); background: var(--brand);
+  clip-path: polygon(50% 0, 61% 12%, 77% 6%, 80% 22%, 96% 26%, 89% 41%, 100% 54%, 86% 63%, 90% 80%, 73% 81%, 66% 97%, 52% 88%, 37% 99%, 31% 83%, 13% 86%, 15% 69%, 0 60%, 11% 47%, 3% 31%, 20% 27%, 22% 9%, 38% 13%);
+  animation: relWobble 4s ease-in-out infinite;
+}
+.rel-burst small { display: block; font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+@keyframes relWobble { 50% { transform: rotate(3deg) scale(1.06); } }
+@media (max-width: 960px) { .rel-burst { left: -8px; bottom: -30px; width: 112px; height: 112px; font-size: 1.6rem; } .rel-burst small { font-size: .7rem; margin-bottom: 2px; } }
+
+/* Trang chi tiết: ảnh đầu là banner có sẵn logo thì hiện nguyên, ẩn chữ đè */
+.m-hero.is-banner { height: auto; }
+.m-hero.is-banner img { display: block; height: auto; aspect-ratio: 2048 / 1000; animation: none; }
+.m-hero.is-banner::after { display: none; }
+.m-hero.is-banner .m-hero-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

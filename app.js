@@ -3,6 +3,7 @@
 //   Chữ có hai thứ tiếng: { en: "...", vi: "..." }  (chữ giống nhau thì ghi một chuỗi)
 //   cat:     game | vr | film   (Games / VR Games / Animation)
 //   lineup:  số thứ tự trong dàn panel ở cover (bỏ trống = không hiện ở cover)
+//   cover:   banner của game trong Highlights, cỡ chuẩn 2048 x 1000 px (giống feature graphic Google Play)
 //   highlight: số thứ tự trong mục Highlights (bỏ trống = không hiện)
 //   Dự án đã có ở cover / Latest release / Highlights sẽ tự ẩn khỏi Featured Projects.
 // ============================================================
@@ -11,13 +12,13 @@ const SPOTLIGHT_ID = "astra";
 const PROJECTS = [
   {
     id: "xomcovua", title: "Xóm Cờ Vua", cat: "game", year: "2026", color: "#ff4d3d",
-    lineup: 1, highlight: 1,
+    lineup: 1, highlight: 2,
     tagline: { en: "Street chess, Vietnamese style", vi: "Cờ vua kiểu xóm" },
     label: { en: "Game · Web 3D", vi: "Game · Web 3D" },
     status: { en: "Playable", vi: "Chơi được" },
     panel: "assets/xomcovua/side-a.webp",
     cover: "assets/xomcovua/cover.webp",
-    logo: "assets/xomcovua/logo.png",
+    logo: "assets/xomcovua/logo.webp",
     screens: ["assets/xomcovua/screens/s01.jpg", "assets/xomcovua/screens/s02.jpg", "assets/xomcovua/screens/s03.jpg", "assets/xomcovua/screens/s04.jpg", "assets/xomcovua/screens/s05.jpg"],
     links: [{ type: "itch", url: "https://nghethiennhat.itch.io/xom-co-vua" }],
     desc: {
@@ -40,7 +41,7 @@ const PROJECTS = [
     panel: "assets/astra/shot-01.jpg",
     cover: "assets/astra/shot-05.jpg",
     hero: "assets/astra/cover.jpg",
-    logo: "assets/astra/logo.png",
+    logo: "assets/astra/logo.webp",
     screens: ["assets/astra/shot-01.jpg", "assets/astra/shot-02.jpg", "assets/astra/shot-03.jpg", "assets/astra/shot-04.jpg", "assets/astra/shot-05.jpg"], wide: true,
     links: [{ type: "meta", url: "https://www.meta.com/experiences/astra-library/1373487095855531/" }],
     desc: {
@@ -50,17 +51,20 @@ const PROJECTS = [
     role: { en: ["Game design", "3D art & animation", "Unity (Quest)", "Trailer & promo"],
             vi: ["Thiết kế game", "3D art & animation", "Unity (Quest)", "Trailer & quảng bá"] },
     tools: ["Unity", "Blender", "Meta Quest", "ElevenLabs"],
-    gallery: ["assets/astra/cover.jpg", "assets/astra/shot-01.jpg", "assets/astra/shot-02.jpg", "assets/astra/shot-03.jpg", "assets/astra/shot-05.jpg", "assets/astra/cat.png"],
+    gallery: [1, 2, 3, 4, 5].map((n) => `assets/astra/store/s0${n}.webp`), galleryOnly: true, // ảnh trên Meta Store
   },
   {
     id: "tidynook", title: "Tidy Nook", cat: "game", year: "2026", color: "#ff7eb0",
-    lineup: 3, highlight: 2,
+    lineup: 3, highlight: 1,
+    release: { top: { en: "Out now", vi: "Đã ra mắt" }, date: { en: "24 Dec", vi: "24/12" } }, // nhãn nổi trên banner Highlights
     tagline: { en: "Cozy Sort Puzzle", vi: "Giải đố dọn phòng" },
     label: "Game · Google Play",
     status: { en: "Released", vi: "Đã phát hành" },
     panel: "assets/tidynook/living.jpg",
-    cover: "assets/tidynook/cover.jpg",
-    logo: "assets/tidynook/logo.png",
+    cover: "assets/tidynook/banner-sweep.webp",
+    coverAlt: "Tidy Nook: Cozy Sort Puzzle – a tabby cat sweeps clutter into boxes",
+    hero: "assets/tidynook/cover.jpg",
+    logo: "assets/tidynook/logo.webp",
     screens: ["assets/tidynook/screens/s01.jpg", "assets/tidynook/screens/s02.jpg", "assets/tidynook/screens/s03.jpg", "assets/tidynook/screens/s04.jpg", "assets/tidynook/screens/s05.jpg", "assets/tidynook/screens/s06.jpg", "assets/tidynook/screens/s07.jpg", "assets/tidynook/screens/s08.jpg"],
     video: "yt:ntm0G-etsl8",
     links: [{ type: "play", url: "https://play.google.com/store/apps/details?id=com.quamistudio.tidynook" }],
@@ -73,19 +77,20 @@ const PROJECTS = [
     role: { en: ["Game design", "Art & UI", "Level design", "Unity · publishing"],
             vi: ["Thiết kế game", "Art & UI", "Thiết kế màn chơi", "Unity · phát hành"] },
     tools: ["Unity 6", "Android", "Google Play", "ElevenLabs"],
-    gallery: ["assets/tidynook/cover.jpg", "assets/tidynook/tap-sort.jpg", "assets/tidynook/before-after.jpg", "assets/tidynook/places.jpg", "assets/tidynook/cozy-cat.jpg", "assets/tidynook/celebrate.jpg", "assets/tidynook/living.jpg", "assets/tidynook/cafe.jpg"],
+    gallery: ["assets/tidynook/banner-sweep.webp", "assets/tidynook/cover.jpg", "assets/tidynook/tap-sort.jpg", "assets/tidynook/before-after.jpg", "assets/tidynook/places.jpg", "assets/tidynook/cozy-cat.jpg", "assets/tidynook/celebrate.jpg", "assets/tidynook/living.jpg", "assets/tidynook/cafe.jpg"],
   },
   {
     id: "treasure", title: "Treasure Sort", cat: "game", year: "2026", color: "#12a26b",
     lineup: 4, highlight: 3,
     tagline: { en: "Jewelry Puzzle", vi: "Giải đố trang sức" },
     label: { en: "Game · Mobile puzzle", vi: "Game · Giải đố mobile" },
-    status: "Prototype v0.1",
+    status: { en: "In testing", vi: "Đang thử nghiệm" },
     panel: "assets/treasure/loading.jpg",
-    cover: "assets/treasure/ui-home.jpg",
-    hero: "assets/treasure/host.jpg",
-    logo: "assets/treasure/logo.png",
-    screens: ["assets/treasure/screens/s01.jpg", "assets/treasure/screens/s02.jpg", "assets/treasure/screens/s03.jpg", "assets/treasure/screens/s04.jpg", "assets/treasure/screens/s05.jpg", "assets/treasure/screens/s06.jpg", "assets/treasure/screens/s07.jpg"],
+    cover: "assets/treasure/banner.webp",
+    coverAlt: "Treasure Sort: Jewelry Puzzle – jewels, a treasure chest and a game board on a phone",
+    hero: "assets/treasure/banner.webp", heroBanner: true, // hiện nguyên banner, không chồng chữ
+    logo: "assets/treasure/logo.webp",
+    screens: ["assets/treasure/screens/s01.jpg", "assets/treasure/screens/s02.jpg", "assets/treasure/screens/s03.jpg", "assets/treasure/screens/s04.jpg", "assets/treasure/screens/s05.jpg", "assets/treasure/screens/s06.jpg", "assets/treasure/screens/s07.jpg", "assets/treasure/screens/s08.jpg"],
     desc: {
       en: "A match-three sorting puzzle set in a glamorous jewelry boutique. Slide rings, earrings and pearls onto the shelves: three of a kind and they vanish. Fill customer orders for bonus coins and time, across navy, rose and emerald themes.",
       vi: "Game giải đố xếp hàng trong một tiệm trang sức sang trọng. Đặt nhẫn, bông tai, ngọc trai lên kệ: đủ 3 món giống nhau thì biến mất. Hoàn thành đơn của khách để nhận thêm xu và thời gian, với 3 theme navy, hồng và lục bảo.",
@@ -95,7 +100,7 @@ const PROJECTS = [
     role: { en: ["Game design", "UI / UX", "Characters & items", "Godot"],
             vi: ["Thiết kế game", "UI / UX", "Nhân vật & vật phẩm", "Godot"] },
     tools: ["Godot 4", "Android", "ElevenLabs"],
-    gallery: ["assets/treasure/ui-home.jpg", "assets/treasure/gameplay.jpg", "assets/treasure/ui-popups.jpg", "assets/treasure/characters.jpg", "assets/treasure/board-navy.jpg", "assets/treasure/items.jpg", "assets/treasure/host.jpg"],
+    gallery: [], // bộ sưu tập chỉ có ảnh chụp trong game (screens)
   },
   {
     id: "beatron", title: "Beatron", cat: "vr", year: "2026", color: "#22d3ee",
@@ -140,7 +145,7 @@ const PROJECTS = [
     role: { en: ["Character design", "Environments", "Expressions", "3D opening"],
             vi: ["Thiết kế nhân vật", "Bối cảnh", "Biểu cảm", "Dựng đoạn mở đầu"] },
     tools: ["Blender", "AI voice"],
-    gallery: ["assets/film/city.jpg", "assets/film/mountain.jpg", "assets/film/turnaround.jpg", "assets/film/oanh.png", "assets/film/mai.jpg", "assets/film/shots.jpg"],
+    gallery: ["assets/film/city.jpg", "assets/film/mountain.jpg", "assets/film/turnaround.jpg", "assets/film/oanh.webp", "assets/film/mai.jpg", "assets/film/shots.jpg"],
   },
   {
     id: "giamthi", title: "Giám Thị", cat: "game", year: "2026", color: "#ff5fa2",
@@ -185,8 +190,6 @@ const FOCUS = {
   "assets/tidynook/living.jpg": "50% 55%",
   "assets/tidynook/cover.jpg": "50% 45%",
   "assets/treasure/loading.jpg": "50% 30%",
-  "assets/treasure/ui-home.jpg": "50% 22%",
-  "assets/treasure/host.jpg": "50% 30%",
   "assets/beatron/rage.jpg": "50% 40%",
   "assets/dungeon/surface.jpg": "50% 45%",
   "assets/film/city.jpg": "42% 55%",
@@ -324,8 +327,9 @@ function renderHighlights() {
       <div class="hl-media" data-reveal="${i % 2 ? "right" : "left"}">
         <span class="hl-num">0${i + 1}</span>
         <button class="hl-main" data-open="${p.id}" aria-label="${esc(p.title)}">
-          <img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" data-speed="0.05" style="object-position:${focus(p.cover)}">
+          <img src="${p.cover}" alt="${esc(p.coverAlt || p.title)}" loading="lazy" style="object-position:${focus(p.cover)}">
         </button>
+        ${p.release ? `<div class="rel-burst"><span><small>${esc(L(p.release.top))}</small>${esc(L(p.release.date))}</span></div>` : ""}
       </div>
       <div class="hl-text">
         <span class="stamp" style="background:${p.color}" data-reveal="up">${esc(L(p.label))}</span>
@@ -479,7 +483,7 @@ function renderGrid() {
   $$("#grid [data-reveal]").forEach((el) => io.observe(el));
 }
 
-const allImgs = (p) => [...new Set([...p.gallery, ...(p.screens || [])])];
+const allImgs = (p) => (p.galleryOnly ? p.gallery : [...new Set([...p.gallery, ...(p.screens || [])])]);
 
 // Nút link phát hành (itch.io, Meta Store...)
 function linkButtons(p, cls) {
@@ -493,7 +497,7 @@ function openProject(id, sound = true) {
   openId = id;
   const hero = p.hero || p.gallery[0] || null;
   $("#modalBody").innerHTML = `
-    <div class="m-hero" style="--c:${p.color}">
+    <div class="m-hero${p.heroBanner ? " is-banner" : ""}" style="--c:${p.color}">
       ${hero ? `<img src="${hero}" alt="" style="object-position:${focus(hero)}">` : `<div class="m-hero-type">"${esc(L(p.tagline))}"</div>`}
       <div class="m-hero-text">
         <span class="stamp" style="background:${p.color}">${esc(L(p.label))}</span>
