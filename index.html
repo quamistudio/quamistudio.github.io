@@ -1,23 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quami Studio</title>
-<style>
-body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:48px 20px;line-height:1.6;color:#3b3029;background:#fdf8f1}
-a{color:#a34a1f}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quami Studio — Showreel</title>
+  <meta name="description" content="Quami Studio: Games, VR Games and Animation.">
+  <meta name="theme-color" content="#0d0d0c">
+  <link rel="canonical" href="https://quamistudio.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4d3d'/%3E%3Ctext x='16' y='24' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Quami Studio">
+  <meta property="og:description" content="Games, VR Games and Animation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quamistudio.github.io/">
+  <meta property="og:image" content="https://quamistudio.github.io/assets/tidynook/cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@600;700&family=Itim&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<h1>Quami Studio</h1>
-<p>We make cozy, casual mobile games.</p>
-<h2>Tidy Nook: Cozy Sort Puzzle</h2>
-<p>Tap the clutter, sort it into matching boxes and turn messy rooms tidy.</p>
-<ul>
-<li><a href="https://play.google.com/store/apps/details?id=com.quamistudio.tidynook">Get it on Google Play</a></li>
-<li><a href="https://sites.google.com/view/tidy-nook">Privacy Policy</a></li>
-<li><a href="https://sites.google.com/view/tidy-nook/terms-of-service">Terms of Service</a></li>
-</ul>
+<body class="is-loading">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="crown" viewBox="0 0 40 28"><path d="M3 24 L6 6 L14 15 L20 3 L26 15 L34 6 L37 24 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 40"><path d="M14 2 L4 22 L12 22 L8 38 L20 15 L12 15 Z" fill="currentColor"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- MÀN INTRO -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-a"></div>
+    <div class="intro-half intro-b"></div>
+    <div class="intro-core">
+      <span class="intro-q">Q</span>
+      <span class="intro-word">QUAMI STUDIO</span>
+      <span class="intro-bar"><i></i></span>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Quami Studio">
+      <span class="brand-mark">Q</span>
+      <span class="brand-text">QUAMI<b>STUDIO</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#spotlight" data-i18n="nav.spotlight"></a>
+      <a href="#highlights" data-i18n="nav.highlights"></a>
+      <a href="#make" data-i18n="nav.make"></a>
+      <a href="#projects" data-i18n="nav.projects"></a>
+      <a href="#about" class="nav-about" data-i18n="nav.about"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="vi">VN</button>
+      </div>
+      <button class="sound-btn" data-sound data-i18n-title="sound.title">
+        <span class="bars"><i></i><i></i><i></i><i></i></span><span class="sound-txt"></span>
+      </button>
+      <a class="btn btn-brand nav-cta" href="#contact"><span data-i18n="nav.contact"></span> <svg><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== TRANG ẨN: VỀ TÔI (mở bằng menu, địa chỉ #about) ========== -->
+    <section class="about-page" id="about" aria-label="About">
+      <a class="about-back" href="#top"><svg style="rotate:180deg"><use href="#arrow"/></svg> <span data-i18n="ab.back"></span></a>
+      <div class="about-grid">
+        <div class="about-photo">
+          <div class="about-frame paper"><img src="assets/about/me.webp" alt="Nghe — Quami Studio"></div>
+          <span class="stamp about-stamp" data-i18n="ab.stamp"></span>
+          <p class="scribble about-note" data-i18n-html="ab.note"></p>
+        </div>
+        <div class="about-text">
+          <p class="about-hi" data-i18n="ab.hi"></p>
+          <h1 class="about-name">NGHE<span>.</span></h1>
+          <p class="about-role" data-i18n="ab.role"></p>
+          <p class="about-bio" data-i18n="ab.bio1"></p>
+          <p class="about-bio" data-i18n="ab.bio2"></p>
+          <ul class="about-stats">
+            <li><b>9</b><span data-i18n="ab.s1"></span></li>
+            <li><b>3</b><span data-i18n="ab.s2"></span></li>
+            <li><b>Web · Android · Quest</b><span data-i18n="ab.s3"></span></li>
+          </ul>
+          <h3 class="about-h" data-i18n="ab.skills"></h3>
+          <div class="about-chips" id="aboutSkills"></div>
+          <h3 class="about-h" data-i18n="ab.tools"></h3>
+          <div class="about-chips tools">
+            <span>Blender</span><span>Unity</span><span>Godot</span><span>Three.js</span><span>Meta Quest</span><span>ElevenLabs</span>
+          </div>
+          <h3 class="about-h" data-i18n="ab.made"></h3>
+          <div class="about-games">
+            <button data-open="xomcovua" style="--c:#ff4d3d">Xóm Cờ Vua</button>
+            <button data-open="astra" style="--c:#8b5cf6">Astra Library</button>
+            <button data-open="tidynook" style="--c:#ff7eb0">Tidy Nook</button>
+            <button data-open="treasure" style="--c:#12a26b">Treasure Sort</button>
+          </div>
+          <div class="about-cta">
+            <a class="btn btn-brand" href="mailto:quachnghenhatminh@gmail.com"><span data-i18n="ab.mail"></span> <svg><use href="#arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#highlights"><span data-i18n="ab.see"></span> <svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== COVER ========== -->
+    <section class="hero" id="lineup">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <div class="mega m1"><span>GAMES ✦ VR GAMES ✦ ANIMATION ✦ GAMES ✦ VR GAMES ✦ ANIMATION ✦ </span><span>GAMES ✦ VR GAMES ✦ ANIMATION ✦ GAMES ✦ VR GAMES ✦ ANIMATION ✦ </span></div>
+        <div class="mega m2"><span>PLAY ✦ BUILD ✦ ANIMATE ✦ PLAY ✦ BUILD ✦ ANIMATE ✦ </span><span>PLAY ✦ BUILD ✦ ANIMATE ✦ PLAY ✦ BUILD ✦ ANIMATE ✦ </span></div>
+        <div class="floaters" id="floaters"></div>
+      </div>
+
+      <div class="hero-head">
+        <div class="hero-title" data-speed="-0.25">
+          <p class="eyebrow"><span class="dot"></span>Showreel · 2026</p>
+          <h1 aria-label="Quami Studio">
+            <span class="line l1" data-split>QUAMI</span>
+            <span class="line l2" data-split>STUDIO</span>
+          </h1>
+        </div>
+        <div class="hero-side" data-speed="-0.12">
+          <div class="tag-box"><span class="checker"></span><span data-i18n-html="hero.tag"></span></div>
+          <p class="hero-copy" data-i18n="hero.copy"></p>
+          <p class="scribble" data-i18n-html="hero.scribble"></p>
+        </div>
+      </div>
+
+      <div class="lineup" id="lineupPanels"></div>
+
+      <div class="hero-foot">
+        <span><svg class="ico"><use href="#crown"/></svg> <b data-count="9">0</b> <span data-i18n="hero.projects"></span></span>
+        <span><svg class="ico"><use href="#bolt"/></svg> <span data-i18n="hero.cats"></span></span>
+        <a class="scroll-cue" href="#spotlight"><span data-i18n="hero.scroll"></span> <i></i></a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- ========== NEW PROJECT ========== -->
+    <div class="spot-wrap" id="spotlight">
+      <span class="spot-badge" data-i18n="spot.stamp"></span>
+    <section class="spotlight paper torn" data-reveal="zoom">
+      <div class="spot-text">
+        <h2 class="spot-title"><span data-split>ASTRA</span><br><em data-split>LIBRARY</em></h2>
+        <p class="spot-sub" data-reveal="up">VR Game · Meta Quest</p>
+        <p data-reveal="up" data-i18n="spot.copy"></p>
+        <ul class="facts" data-reveal="up">
+          <li><b data-count="24">0</b><span data-i18n="spot.f1"></span></li>
+          <li><b>Quest</b><span data-i18n="spot.f2"></span></li>
+        </ul>
+        <div class="spot-actions" data-reveal="up">
+          <button class="btn btn-dark" data-open="astra"><span data-i18n="ui.view"></span> <svg><use href="#arrow"/></svg></button>
+          <a class="btn btn-ghost-dark btn-wave" href="https://www.meta.com/experiences/astra-library/1373487095855531/" target="_blank" rel="noopener"><span data-i18n="link.meta"></span> <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="spot-art">
+        <div class="spot-frame" data-reveal="right"><img src="assets/astra/shot-05.jpg" alt="Astra Library" data-speed="0.08" style="object-position: 62% 55%"></div>
+        <img class="spot-logo" src="assets/astra/logo.png" alt="Astra Library logo" data-speed="-0.12">
+        <div class="price-burst"><small data-i18n="spot.burstTop"></small>24<small data-i18n="spot.burstBottom"></small></div>
+        <p class="scribble note-r">Same books.<br>Bigger magic.</p>
+      </div>
+      <div class="spot-shots" id="spotShots"></div>
+    </section>
+    </div>
+
+    <!-- ========== HIGHLIGHTS ========== -->
+    <section class="highlights" id="highlights">
+      <div class="sec-head">
+        <h2><span data-split data-i18n="hl.h1"></span> <svg class="ico-lg red"><use href="#crown"/></svg></h2>
+        <p class="sec-note" data-reveal="left" data-i18n-html="hl.note"></p>
+      </div>
+      <div class="hl-list" id="hlList"></div>
+    </section>
+
+    <!-- ========== WHAT WE MAKE ========== -->
+    <section class="make" id="make">
+      <div class="sec-head">
+        <h2><span data-split data-i18n="mk.h1"></span> <span class="brand-c" data-split data-i18n="mk.h2"></span> <svg class="ico-lg red"><use href="#crown"/></svg></h2>
+        <p class="sec-note" data-reveal="left" data-i18n-html="mk.note"></p>
+      </div>
+      <div class="make-grid">
+        <a class="make-card" style="--c:#ff4d3d; --d:0" href="#projects" data-jump="game" data-reveal="tilt">
+          <span class="num">01</span><img src="assets/xomcovua/cover.webp" alt="" data-speed="0.06" style="object-position: 50% 40%">
+          <div><h3 data-i18n="cat.game"></h3><p data-i18n="mk.game"></p><span class="more"><span data-i18n="mk.seeGame"></span> <svg><use href="#arrow"/></svg></span></div>
+        </a>
+        <a class="make-card" style="--c:#8b5cf6; --d:1" href="#projects" data-jump="vr" data-reveal="tilt">
+          <span class="num">02</span><img src="assets/beatron/rage.jpg" alt="" data-speed="0.06" style="object-position: 50% 45%">
+          <div><h3 data-i18n="cat.vr"></h3><p data-i18n="mk.vr"></p><span class="more"><span data-i18n="mk.seeVr"></span> <svg><use href="#arrow"/></svg></span></div>
+        </a>
+        <a class="make-card" style="--c:#2dd4bf; --d:2" href="#projects" data-jump="film" data-reveal="tilt">
+          <span class="num">03</span><img src="assets/film/city.jpg" alt="" data-speed="0.06" style="object-position: 45% 50%">
+          <div><h3 data-i18n="cat.film"></h3><p data-i18n="mk.film"></p><span class="more"><span data-i18n="mk.seeFilm"></span> <svg><use href="#arrow"/></svg></span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROJECTS ========== -->
+    <section class="projects" id="projects">
+      <div class="sec-head">
+        <h2><span data-split data-i18n="pj.h1"></span> <span class="brand-c" data-split data-i18n="pj.h2"></span> <svg class="ico-lg red"><use href="#crown"/></svg></h2>
+        <div class="filters" id="filters" data-reveal="left">
+          <button class="chip is-on" data-filter="all" data-i18n="cat.all"></button>
+          <button class="chip" data-filter="game" data-i18n="cat.game"></button>
+          <button class="chip" data-filter="vr" data-i18n="cat.vr"></button>
+          <button class="chip" data-filter="film" data-i18n="cat.film"></button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <svg class="ico-xl brand-c" data-reveal="zoom"><use href="#bolt"/></svg>
+        <h2><span data-split data-i18n="ct.l1"></span><br><span data-split data-i18n="ct.l2"></span> <span class="red" data-split data-i18n="ct.l3"></span></h2>
+        <p data-reveal="up" data-i18n="ct.copy"></p>
+        <div class="contact-row" data-reveal="up">
+          <a class="btn btn-brand" href="mailto:quachnghenhatminh@gmail.com">quachnghenhatminh@gmail.com <svg><use href="#arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://nghethiennhat.itch.io" target="_blank" rel="noopener">itch.io</a>
+        </div>
+      </div>
+      <p class="scribble contact-note" data-speed="-0.15">Play. Build.<br>Animate.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Quami Studio</span>
+    <span class="foot-links"><a href="https://sites.google.com/view/tidy-nook" target="_blank" rel="noopener" data-i18n="ft.privacy"></a> · <a href="https://sites.google.com/view/tidy-nook/terms-of-service" target="_blank" rel="noopener" data-i18n="ft.terms"></a></span>
+    <span data-i18n="ft.made"></span>
+  </footer>
+
+  <!-- Nút HUD: cuộn lên đầu trang (vòng tròn cho biết đã cuộn bao nhiêu) -->
+  <button class="to-top" id="toTop" data-i18n-title="ui.top">
+    <svg class="to-top-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><circle class="fill" cx="30" cy="30" r="26"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24"><path d="M12 19 V5 M6 11 L12 5 L18 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <dialog class="modal" id="modal">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div id="viewerBody"></div>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
